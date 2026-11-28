@@ -5,13 +5,52 @@ template: doc
 
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
+import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
+import {FileTree} from "@astrojs/starlight/components";
 
 <ReverseProxyNote />
 
+Jellyfin is a media server for organizing and streaming your media library.
 
+## Setup Directory Structure
 
-Create a folder in which to place the jellyfin data.
+Start by creating a folder for the Jellyfin configuration and its data:
 
-You can create a first file named `compose.yaml` and put the following content in it
+```bash
+mkdir jellyfin
+cd jellyfin
+mkdir config data
+```
 
-<ShowCode url="jellyfin/compose.yaml" language="yml" title="compose.yaml" isGithub />
+## Configuration Files
+
+Create a `compose.yaml` file with the following content:
+
+<ShowCode url="jellyfin/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+
+<DomainConfigurationNote
+file="compose.yaml"
+domain="jellyfin.example.com"
+codeUrl="jellyfin/compose.yaml"
+line={23}
+/>
+
+## Verify Your Setup
+
+Your final folder structure should look like this:
+
+<FileTree>
+- compose.yaml
+- config/
+- data/
+</FileTree>
+
+## Start Jellyfin
+
+Once the configuration is complete, start the stack:
+
+```bash
+docker compose up -d
+```
+
+Access the web UI at `https://jellyfin.example.com/` (or the domain you configured).
