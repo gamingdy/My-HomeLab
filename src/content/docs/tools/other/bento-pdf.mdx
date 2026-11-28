@@ -5,20 +5,38 @@ template: doc
 
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
+import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
 
-<ReverseProxyNote />
+<ReverseProxyNote/>
 
+Bento PDF is a web-based PDF tool.
 
+Create a folder to store the Bento PDF configuration:
 
-Create a folder in which to place the bento-pdf data.
+```bash
+mkdir bento-pdf
+cd bento-pdf
+```
 
-You can create a first file named `compose.yaml` and put the following content in it
+## Configuration Files
 
+Create a `compose.yaml` file with the following content:
 
 <ShowCode url="bento-pdf/compose.yaml" language="yml" title="compose.yaml" isGithub/>
 
-Once the configuration is complete, you can run the following command
+<DomainConfigurationNote
+file="compose.yaml"
+domain="pdf.example.com"
+codeUrl="bento-pdf/compose.yaml"
+line={15}
+/>
+
+## Start Bento PDF
+
+Once the configuration is complete, start the stack:
 
 ```bash
 docker compose up -d
 ```
+
+Access the web UI at `https://pdf.example.com/` (or the domain you configured).
