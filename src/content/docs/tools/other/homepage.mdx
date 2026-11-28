@@ -5,22 +5,64 @@ template: doc
 
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
+import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
+import {FileTree} from "@astrojs/starlight/components";
 
 <ReverseProxyNote />
 
+Homepage is a customizable dashboard for your services.
 
+## Setup Directory Structure
 
-Create a folder in which to place the homepage data.
+Start by creating a folder for the Homepage configuration, along with the `config`, `icons` and `images` folders:
 
-You can create a first file named `compose.yaml` and put the following content in it
+```bash
+mkdir homepage
+cd homepage
+mkdir config icons images
+```
 
-<ShowCode url="homepage/compose.yaml" title="compose.yaml" language="yml" isGithub />
+## Configuration Files
 
-After that you need to configuration your environnement variable
+### 1. Docker Compose Configuration
 
+Create a `compose.yaml` file with the following content:
 
-Once the configuration is complete, you can run the following command
+<ShowCode url="homepage/compose.yaml" title="compose.yaml" language="yml" isGithub meta="expandable=false"/>
+
+<DomainConfigurationNote
+file="compose.yaml"
+domain="homepage.example.com"
+codeUrl="homepage/compose.yaml"
+line={25}
+/>
+
+### 2. Environment Variables
+
+Create a `.env` file with the following content:
+
+<ShowCode url="homepage/.env" language="txt" title=".env" isGithub/>
+
+Set `HOMEPAGE_ALLOWED_HOSTS` to the same domain you configured in `compose.yaml`.
+
+## Verify Your Setup
+
+Your final folder structure should look like this:
+
+<FileTree>
+- compose.yaml
+- .env
+- config/
+- icons/
+- images/
+</FileTree>
+
+## Start Homepage
+
+Once the configuration is complete, start the stack:
 
 ```bash
 docker compose up -d
 ```
+
+Access the dashboard at `https://homepage.example.com/` (or the domain you configured).
