@@ -5,20 +5,52 @@ template: doc
 
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
+import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
+import {FileTree} from "@astrojs/starlight/components";
 
 <ReverseProxyNote />
 
+Syncthing is a continuous file synchronization application.
 
+## Setup Directory Structure
 
-Create a folder in which to place the syncthing data.
+Start by creating a folder for the Syncthing configuration and its data:
 
-You can create a first file named `compose.yaml` and put the following content in it
+```bash
+mkdir syncthing
+cd syncthing
+mkdir config data
+```
 
+## Configuration Files
 
-<ShowCode url="syncthing/compose.yaml" language="yml" title="compose.yaml" isGithub/>
+Create a `compose.yaml` file with the following content:
 
-Once the configuration is complete, you can run the following command
+<ShowCode url="syncthing/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+
+<DomainConfigurationNote
+file="compose.yaml"
+domain="sync.example.com"
+codeUrl="syncthing/compose.yaml"
+line={28}
+/>
+
+## Verify Your Setup
+
+Your final folder structure should look like this:
+
+<FileTree>
+- compose.yaml
+- config/
+- data/
+</FileTree>
+
+## Start Syncthing
+
+Once the configuration is complete, start the stack:
 
 ```bash
 docker compose up -d
 ```
+
+Access the web UI at `https://sync.example.com/` (or the domain you configured).
