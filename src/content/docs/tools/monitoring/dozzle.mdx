@@ -5,30 +5,78 @@ template: doc
 
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
+import Caution from "@components/asides/Caution.astro";
+import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
 import {FileTree} from "@astrojs/starlight/components";
 
 <ReverseProxyNote />
 
-Create a folder in which to place the dozzle data.
+Dozzle provides a web UI for following the logs of your containers in real time. This setup exposes it through Traefik and enables its simple authentication provider.
 
-You can create a first file named `compose.yaml` and put the following content in it
+## Setup Directory Structure
+
+Start by creating a folder to store the Dozzle configuration and data:
+
+```bash
+mkdir dozzle
+cd dozzle
+mkdir data
+```
+
+## Configuration Files
+
+### 1. Docker Compose Configuration
+
+Create a `compose.yaml` file with the following content:
 
 <ShowCode url="dozzle/compose.yaml" language="yml" title="compose.yaml" isGithub/>
 
-After that, you need to create a new folder called `data`, create a file named `users.yml`
+<DomainConfigurationNote
+file="compose.yaml"
+domain="dozzle.example.com"
+codeUrl="dozzle/compose.yaml"
+line={20}
+/>
 
-<ShowCode url="dozzle/data/users.yml" language="yml" title="data/users.yml" isGithub />
+### 2. Users Configuration
 
-You should have the following file tree
+Create a file named `users.yml` inside the `data` folder with the following content:
+
+<ShowCode url="dozzle/data/users.yml" language="yml" title="data/users.yml" isGithub/>
+
+- The key under `users:` is the login username. The file uses `username` as a placeholder; replace it with the account name you want to use.
+- `name` is the display name shown in the UI.
+- `password` is a SHA-256 hash of your password. The file ships with this field empty, so you must fill it in.
+- `email` is the account's email address.
+
+<Caution title="Password hashing">
+    The `password` field must contain a SHA-256 hash, not the plain-text password.
+</Caution>
+
+As noted in the file, you can compute the hash with:
+
+```bash
+echo -n password | shasum -a 256
+```
+
+Replace `password` with your own password and paste the resulting hash into the `password` field.
+
+## Verify Your Setup
+
+Your final folder structure should look like this:
 
 <FileTree>
 - compose.yaml
-- data
+- data/
     - users.yml
 </FileTree>
 
-Once the configuration is complete, you can run the following command
+## Start Dozzle
+
+Once the configuration is complete and you've set your domain and credentials, start the stack:
 
 ```bash
 docker compose up -d
 ```
+
+Access the web UI at `https://dozzle.example.com/` (or the domain you configured) and sign in with the credentials from `users.yml`.
