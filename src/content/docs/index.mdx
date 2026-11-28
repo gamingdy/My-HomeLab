@@ -3,8 +3,54 @@ title: Welcome
 template: doc
 ---
 
-import {Aside} from '@astrojs/starlight/components';
+import {getCollection} from "astro:content";
+import {CardGrid, LinkCard} from "@astrojs/starlight/components";
+import Caution from "@components/asides/Caution.astro";
+import Link from "@components/Link.astro";
 
-feur
-<Aside type="caution" title="Important to know">The following documentation assumes that you have a computer with Docker installed.<br></br>
-    If Docker is not installed, you can find a guide on how to install it [here](https://docs.docker.com/engine/install).</Aside>
+export const guides = (await getCollection("docs"))
+    .filter((entry) => entry.id.startsWith("tools/"))
+    .sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+export const monitoringGuides = guides.filter((entry) => entry.id.startsWith("tools/monitoring/"));
+export const otherGuides = guides.filter((entry) => entry.id.startsWith("tools/other/"));
+
+Welcome to the My HomeLab documentation. These guides describe how the services in this repository are deployed with Docker Compose and exposed through the reverse proxy.
+
+<Caution title="Important to know">
+    The following documentation assumes that you have a computer with Docker installed.
+    If Docker is not installed, you can find a guide on how to install it <Link href="https://docs.docker.com/engine/install" isExternal>here</Link>.
+</Caution>
+
+## Start Here
+
+<CardGrid>
+    <LinkCard title="Traefik" description="The reverse proxy used to expose the services." href="/tools/traefik/" />
+    <LinkCard title="Monitoring stack" description="Grafana, Prometheus, Loki and Alloy for metrics and logs." href="/tools/monitoring/monitor/" />
+</CardGrid>
+
+## Available Guides
+
+The lists below are generated automatically from the documentation pages.
+
+### Monitoring
+
+<ul>
+    {monitoringGuides.map((guide) => (
+        <li>
+            <a href={`/${guide.id}/`}>{guide.data.title}</a>
+            {guide.data.description && <> — {guide.data.description}</>}
+        </li>
+    ))}
+</ul>
+
+### Other tools
+
+<ul>
+    {otherGuides.map((guide) => (
+        <li>
+            <a href={`/${guide.id}/`}>{guide.data.title}</a>
+            {guide.data.description && <> — {guide.data.description}</>}
+        </li>
+    ))}
+</ul>
