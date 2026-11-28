@@ -5,19 +5,52 @@ template: doc
 
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
+import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
+import {FileTree} from "@astrojs/starlight/components";
 
 <ReverseProxyNote />
 
+Komga is a manga and comic book server.
 
+## Setup Directory Structure
 
-Create a folder in which to place the komga data.
+Start by creating a folder for the Komga configuration and its data:
 
-You can create a first file named `compose.yaml` and put the following content in it
+```bash
+mkdir komga
+cd komga
+mkdir config data
+```
 
-<ShowCode url="komga/compose.yaml" language="yml" title="compose.yaml" isGithub />
+## Configuration Files
 
-Once the configuration is complete, you can run the following command
+Create a `compose.yaml` file with the following content:
+
+<ShowCode url="komga/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+
+<DomainConfigurationNote
+file="compose.yaml"
+domain="book.example.com"
+codeUrl="komga/compose.yaml"
+line={22}
+/>
+
+## Verify Your Setup
+
+Your final folder structure should look like this:
+
+<FileTree>
+- compose.yaml
+- config/
+- data/
+</FileTree>
+
+## Start Komga
+
+Once the configuration is complete, start the stack:
 
 ```bash
 docker compose up -d
 ```
+
+Access the web UI at `https://book.example.com/` (or the domain you configured).
