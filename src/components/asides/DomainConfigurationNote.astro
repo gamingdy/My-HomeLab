@@ -18,11 +18,38 @@ const {
     collapse,
 } = Astro.props;
 
+const GITHUB_BASE_URL = "https://raw.githubusercontent.com/gamingdy/My-HomeLab/refs/heads/main/";
+
+async function findDomainLine(url: string, domain: string): Promise<number> {
+    let data = "";
+    try {
+        const response = await fetch(`${GITHUB_BASE_URL}/${url}`);
+        if (response.ok) data = await response.text();
+    } catch (error) {
+        console.error(error);
+    }
+
+    const lines = data.split(/\r?\n/);
+    const patterns = [
+        (value: string) => value.includes(`Host(\`${domain}\`)`),
+        (value: string) => value.includes("Host("),
+        (value: string) => value.includes(domain),
+    ];
+
+    for (const matches of patterns) {
+        const index = lines.findIndex(matches);
+        if (index !== -1) return index + 1;
+    }
+    return 1;
+}
+
+const targetLine = line ?? await findDomainLine(codeUrl, domain);
+
 const contextBefore = 3;
 const contextAfter = 3;
 
-const finalLineStart = line != null ? Math.max(1, line - contextBefore) : undefined;
-const finalLineEnd = line != null ? line + contextAfter : undefined;
+const finalLineStart = Math.max(1, targetLine - contextBefore);
+const finalLineEnd = targetLine + contextAfter;
 
 function buildCollapse(
     targetLine: number | undefined,
@@ -44,7 +71,7 @@ function buildCollapse(
     return ranges.length > 0 ? ranges.join(",") : undefined;
 }
 
-const finalCollapse = buildCollapse(line, finalLineStart, finalLineEnd, collapse);
+const finalCollapse = buildCollapse(targetLine, finalLineStart, finalLineEnd, collapse);
 ---
 
 <Note title="Domain Configuration">
