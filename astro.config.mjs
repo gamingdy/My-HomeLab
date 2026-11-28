@@ -44,7 +44,7 @@ export default defineConfig({
                             dismissible: false,
                         },
                     ],
-                }),
+                })
             ],
             expressiveCode: {
                 // Replace the default themes with a custom set of bundled themes:
@@ -66,7 +66,7 @@ export default defineConfig({
             sidebar: [
                 {
                     label: "Tools",
-                    items: [{ autogenerate: { "directory": "tools" } }]
+                    items: [{autogenerate: {"directory": "tools"}}]
                 },
             ],
         }),

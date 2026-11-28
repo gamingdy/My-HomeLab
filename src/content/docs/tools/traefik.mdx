@@ -27,29 +27,32 @@ mkdir dynamic
 
 Create a `compose.yml` file with the following content:
 
-<ShowCode url="traefik/compose.yaml" language="yml" title="compose.yml"  isGithub />
+<ShowCode url="traefik/compose.yaml" language="yml" title="compose.yml"  isGithub/>
 
 <DomainConfigurationNote
-    file="compose.yml"
-    domain="proxy.example.com"
-    codeUrl="traefik/compose.yaml"
-    line={21}
+file="compose.yml"
+domain="proxy.example.com"
+codeUrl="traefik/compose.yaml"
+line={21}
 />
 
 ### 2. Main Traefik Configuration
 
 Create a `traefik.yml` file with the following content:
 
-<ShowCode url="traefik/traefik.yml" language="yml" title="traefik.yml" isGithub />
+<ShowCode url="traefik/traefik.yml" language="yml" title="traefik.yml" isGithub  />
 
 **Update the Umami Plugin Version**: Check the
-<Link href="https://github.com/astappiev/traefik-umami-feeder/releases" isExternal>latest plugin version</Link> and update accordingly:
+<Link href="https://github.com/astappiev/traefik-umami-feeder/releases" isExternal>latest plugin version</Link>
+and update accordingly:
 
-<ShowCode url="traefik/traefik.yml" language="yml" title="traefik.yml" lineStart={48} lineEnd={52} mark="v1.4.1" isGithub />
+<ShowCode url="traefik/traefik.yml" language="yml" title="traefik.yml" lineStart={48} lineEnd={52} mark="v1.4.1"
+          isGithub />
 
 **Update Your Email**: Change the email address for ACME certificate generation to your email:
 
-<ShowCode url="traefik/traefik.yml" language="yml" title="traefik.yml" lineStart={84} mark="your-email@example.com"  isGithub />
+<ShowCode url="traefik/traefik.yml" language="yml" title="traefik.yml" lineStart={84} mark="your-email@example.com"
+          isGithub />
 
 ### 3. Dynamic Configuration with Middlewares
 
@@ -65,7 +68,8 @@ The `conf.yml` file defines several security middlewares that protect and monito
 Integrates the Umami analytics plugin for traffic tracking:
 <ShowCode url="traefik/dynamic/conf.yml" language="yml" title="conf.yml" lineStart={2} lineEnd={10} isGithub />
 
-**What it does**: Sends detailed metrics about every request passing through Traefik to your Umami analytics instance. Useful for monitoring traffic patterns and usage statistics.
+**What it does**: Sends detailed metrics about every request passing through Traefik to your Umami analytics instance.
+Useful for monitoring traffic patterns and usage statistics.
 
 ### proxy-auth Middleware
 Protects your Traefik dashboard with HTTP Basic Authentication:
@@ -73,7 +77,7 @@ Protects your Traefik dashboard with HTTP Basic Authentication:
 
 
 <Caution title="Password Hashing">
-    The password **must be hashed** using one of these methods:
+    The password **must be hashed** using:
 </Caution>
 
 - **MD5** (deprecated, not recommended):
@@ -88,8 +92,8 @@ Protects your Traefik dashboard with HTTP Basic Authentication:
 
 - **Bcrypt** (most secure, recommended):
   ```bash
-  htpasswd -nbB admin mypassword
-  # Output: admin:$2y$05$abcdef...
+  htpasswd -nbB username mypassword
+  # Output: username:$2y$05$abcdef...
   ```
 
 Copy the hashed output and replace `user:password` in your configuration.
@@ -98,7 +102,8 @@ Copy the hashed output and replace `user:password` in your configuration.
 Restricts access by IP address to enhance security:
 <ShowCode url="traefik/dynamic/conf.yml" language="yml" title="conf.yml" lineStart={16} lineEnd={18} isGithub />
 
-**What it does**: Only allows traffic from specified IP addresses. Perfect for restricting dashboard access to your local network or specific public IPs.
+**What it does**: Only allows traffic from specified IP addresses.
+Perfect for restricting dashboard access to your local network or specific public IPs.
 
 ## SSL Certificate Setup
 
@@ -112,7 +117,7 @@ chmod 600 acme.json
 
 
 <Caution title="Secure the file permissions">
-     Important for certificate storage:
+    Important:
     ```bash
     chmod 600 acme.json
     ```
@@ -124,12 +129,12 @@ chmod 600 acme.json
 Your final folder structure should look like this:
 
 <FileTree>
-- traefik/
-    - dynamic/
-        - conf.yml
-    - acme.json
-    - compose.yaml
-    - traefik.yml
+    - traefik/
+        - dynamic/
+            - conf.yml
+        - acme.json
+        - compose.yaml
+        - traefik.yml
 </FileTree>
 
 ## Start Traefik
@@ -140,6 +145,6 @@ Once all configuration files are in place and you've updated the necessary value
 docker compose up -d
 ```
 
-Access your Traefik dashboard at: `https://proxy.your-domain.com/dashboard/` (or your configured domain)
+Access your Traefik dashboard at: `https://proxy.your-domain.com/` (or your configured domain)
 
 Use your Basic Auth credentials to log in.

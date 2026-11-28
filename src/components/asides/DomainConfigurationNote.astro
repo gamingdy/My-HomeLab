@@ -52,12 +52,12 @@ const finalCollapse = buildCollapse(line, finalLineStart, finalLineEnd, collapse
 </Note>
 
 <ShowCode
-    url={codeUrl}
-    language="yml"
-    title={file}
-    mark={domain}
-    lineStart={finalLineStart}
-    lineEnd={finalLineEnd}
-    collapse={finalCollapse}
-    isGithub
+        url={codeUrl}
+        language="yml"
+        title={file}
+        mark={domain}
+        lineStart={finalLineStart}
+        lineEnd={finalLineEnd}
+        meta={`hidden={${finalCollapse}}`}
+        isGithub
 />
