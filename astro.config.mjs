@@ -66,7 +66,7 @@ export default defineConfig({
             sidebar: [
                 {
                     label: "Tools",
-                    autogenerate: {directory: "tools"},
+                    items: [{ autogenerate: { "directory": "tools" } }]
                 },
             ],
         }),
