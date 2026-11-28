@@ -4,23 +4,67 @@ template: doc
 ---
 
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
-import {Aside} from "@astrojs/starlight/components";
+import {Aside, FileTree} from "@astrojs/starlight/components";
 import ShowCode from "@components/ShowCode.astro";
+import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
 
-<ReverseProxyNote />
+<ReverseProxyNote/>
 
-Create a folder in which to place the filebrowser data.
+Filebrowser is a web-based file manager for browsing and managing files.
 
-You can create a first file named `compose.yaml` and put the following content in it
+## Setup Directory Structure
 
-<ShowCode url="filebrowser/compose.yaml" language="yml" title="compose.yaml" isGithub />
+Start by creating a folder for the Filebrowser configuration, a `data` folder for its database and a `user` folder for the files it serves:
+
+```bash
+mkdir filebrowser
+cd filebrowser
+mkdir data user
+```
+
+## Configuration Files
+
+### 1. Docker Compose Configuration
+
+Create a `compose.yaml` file with the following content:
+
+<ShowCode url="filebrowser/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+
+<DomainConfigurationNote
+file="compose.yaml"
+domain="file.example.com"
+codeUrl="filebrowser/compose.yaml"
+line={27}
+/>
+
+### 2. Filebrowser Configuration
+
+Create a `config.yaml` file with the following content:
+
+<ShowCode url="filebrowser/config.yaml" language="yml" title="config.yaml" isGithub/>
 
 <Aside type="caution">
-    You must create a file named `filebrowser.db` before starting
+    The database is stored at `/home/filebrowser/data/filebrowser.sqlite` inside the container, which maps to
+    `./data/filebrowser.sqlite` on the host. Make sure the `data` folder exists before starting.
 </Aside>
 
-Once the configuration is complete, you can run the following command
+## Verify Your Setup
+
+Your final folder structure should look like this:
+
+<FileTree>
+    - compose.yaml
+    - config.yaml
+    - data/
+    - user/
+</FileTree>
+
+## Start Filebrowser
+
+Once the configuration is complete, start the stack:
 
 ```bash
 docker compose up -d
 ```
+
+Access the web UI at `https://file.example.com/` (or the domain you configured).
