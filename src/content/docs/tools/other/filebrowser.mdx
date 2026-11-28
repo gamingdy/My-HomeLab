@@ -4,8 +4,9 @@ template: doc
 ---
 
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
-import {Aside, FileTree} from "@astrojs/starlight/components";
+import {FileTree} from "@astrojs/starlight/components";
 import ShowCode from "@components/ShowCode.astro";
+import Caution from "@components/asides/Caution.astro";
 import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
 
 <ReverseProxyNote/>
@@ -43,10 +44,10 @@ Create a `config.yaml` file with the following content:
 
 <ShowCode url="filebrowser/config.yaml" language="yml" title="config.yaml" isGithub/>
 
-<Aside type="caution">
+<Caution title="Database location">
     The database is stored at `/home/filebrowser/data/filebrowser.sqlite` inside the container, which maps to
     `./data/filebrowser.sqlite` on the host. Make sure the `data` folder exists before starting.
-</Aside>
+</Caution>
 
 ## Verify Your Setup
 

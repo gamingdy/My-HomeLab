@@ -3,20 +3,47 @@ title: Jdownloader
 template: doc
 ---
 
-import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
+import Caution from "@components/asides/Caution.astro";
+import {FileTree} from "@astrojs/starlight/components";
 
-<ReverseProxyNote />
+JDownloader is a download manager.
 
+## Setup Directory Structure
 
+Start by creating a folder for the JDownloader configuration and its data:
 
-Create a folder in which to place the jdl data.
+```bash
+mkdir jdl
+cd jdl
+mkdir config data
+```
 
-You can create a first file named `compose.yaml` and put the following content in it
+## Configuration Files
 
-<ShowCode url="jdl/compose.yaml" language="yml" title="compose.yaml" isGithub/>
+Create a `compose.yaml` file with the following content:
 
-Once the configuration is complete, you can run the following command
+<ShowCode url="jdl/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+
+<Caution title="MyJDownloader account required">
+    The container runs with `JDOWNLOADER_HEADLESS=1`, so you must set `MYJDOWNLOADER_DEVICE_NAME`,
+    `MYJDOWNLOADER_EMAIL` and `MYJDOWNLOADER_PASSWORD` to connect to a MyJDownloader account.
+    These values are empty placeholders in the source file and must be filled in.
+</Caution>
+
+## Verify Your Setup
+
+Your final folder structure should look like this:
+
+<FileTree>
+- compose.yaml
+- config/
+- data/
+</FileTree>
+
+## Start JDownloader
+
+Once the configuration is complete, start the stack:
 
 ```bash
 docker compose up -d
