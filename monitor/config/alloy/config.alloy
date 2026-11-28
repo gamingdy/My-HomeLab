@@ -1,0 +1,118 @@
+logging {
+  level  = "info"
+  format = "logfmt"
+}
+livedebugging {
+  enabled = false
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+    
+    // Batching configuration to reduce request volume and prevent rate limiting
+    batch_wait = "5s"           // Wait up to 5 seconds before sending
+    batch_size = "1MiB"         // Send when batch reaches 1MB (1048576 bytes)
+  }
+  external_labels = {}
+}
+
+/* Docker Container Logs */
+discovery.docker "dockerlogs" {
+  host = "unix:///var/run/docker.sock"
+}
+
+discovery.relabel "dockerlogs" {
+  targets = []
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex = "/(.*)"
+    target_label = "service_name"
+  }
+}
+
+loki.source.docker "default" {
+  host       = "unix:///var/run/docker.sock"
+  targets    = discovery.docker.dockerlogs.targets
+  labels     = {"platform" = "docker"}
+  relabel_rules = discovery.relabel.dockerlogs.rules
+  forward_to = [loki.process.dockerlogs.receiver]
+}
+
+/* Traefik GeoIP enrichment */
+loki.process "dockerlogs" {
+  forward_to = [loki.write.default.receiver]
+
+  // Only process Traefik access logs
+  stage.match {
+    selector = "{service_name=~\".*traefik.*\"}"
+
+    // Extract the real client IP from Traefik's JSON access log
+    stage.json {
+      expressions = {
+        client_ip = "ClientHost",
+      }
+    }
+
+    // Look up the IP in the MaxMind database
+    stage.geoip {
+      source  = "client_ip"
+      db      = "/usr/share/GeoIP/GeoLite2-Country.mmdb"
+      db_type = "country"
+    }
+
+    // Add the GeoIP results as Loki labels
+    stage.labels {
+      values = {
+        geoip_country_code   = "",
+        geoip_country_name   = "",
+        geoip_continent_code = "",
+        geoip_continent_name = "",
+      }
+    }
+  }
+}
+
+
+prometheus.exporter.cadvisor "docker" {
+  docker_host = "unix:///var/run/docker.sock"
+  storage_duration = "5m"
+}
+
+prometheus.scrape "docker_metrics" {
+  targets         = prometheus.exporter.cadvisor.docker.targets
+  scrape_interval = "15s"
+  forward_to      = [prometheus.remote_write.prometheus.receiver]
+}
+
+prometheus.remote_write "prometheus" {
+  endpoint {
+    url = "http://prometheus:9090/api/v1/write"
+  }
+}
+
+
+prometheus.exporter.unix "system" {
+  rootfs_path    = "/rootfs"
+  procfs_path    = "/rootfs/proc"
+  sysfs_path     = "/rootfs/sys"
+  udev_data_path = "/rootfs/run/udev/data"
+}
+
+prometheus.scrape "system_metrics" {
+  targets         = prometheus.exporter.unix.system.targets
+  scrape_interval = "15s"
+  forward_to      = [prometheus.remote_write.prometheus.receiver]
+}
+
+prometheus.exporter.unix "host_network" {
+    procfs_path = "/host/proc/1"
+    set_collectors = ["netdev"]
+}
+
+prometheus.scrape "host_network" {
+    targets = prometheus.exporter.unix.host_network.targets
+    scrape_interval = "10s"
+    forward_to = [prometheus.remote_write.prometheus.receiver]
+}

@@ -11,7 +11,7 @@ services:
             - TZ=Europe/Paris
         volumes:
             - ./config/:/config
-            - ./data/:/data/movies
+            - ./data/:/data/
         restart: always
         networks:
             - proxy-net
