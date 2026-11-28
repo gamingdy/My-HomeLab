@@ -5,25 +5,72 @@ template: doc
 
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
+import Caution from "@components/asides/Caution.astro";
+import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
+import {FileTree} from "@astrojs/starlight/components";
 
 <ReverseProxyNote />
 
+Umami is a web analytics application.
 
+## Setup Directory Structure
 
-Create a folder in which to place the umami data.
+Start by creating a folder to store the Umami configuration:
 
-You can create a first file named `compose.yaml` and put the following content in it
+```bash
+mkdir umami
+cd umami
+```
 
+## Configuration Files
 
-<ShowCode url="umami/compose.yaml" language="yml" title="compose.yaml" isGithub />
+### 1. Docker Compose Configuration
 
-You need to configure your environnement variable
+Create a `compose.yaml` file with the following content:
 
+<ShowCode url="umami/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
 
-<ShowCode url="umami/.env" language="txt" title=".env" isGithub />
+<DomainConfigurationNote
+file="compose.yaml"
+domain="track.example.com"
+codeUrl="umami/compose.yaml"
+line={22}
+/>
 
-Once the configuration is complete, you can run the following command
+### 2. Environment Variables
+
+Create a `.env` file with the following content:
+
+<ShowCode url="umami/.env" language="txt" title=".env" isGithub/>
+
+<Caution title="Required environment variables">
+    Set `URL` to the same host as the Traefik rule in `compose.yaml` — `https://track.example.com/` in the
+    source config. Generate a value for `APP_SECRET`.
+</Caution>
+
+Generate the secret with:
+
+```bash
+openssl rand -hex 32
+```
+
+Paste the output into `APP_SECRET` in `.env`.
+
+## Verify Your Setup
+
+Your final folder structure should look like this:
+
+<FileTree>
+- compose.yaml
+- .env
+</FileTree>
+
+## Start Umami
+
+Once the configuration is complete, start the stack:
 
 ```bash
 docker compose up -d
 ```
+
+Access the web UI at `https://track.example.com/` (or the domain you configured).
