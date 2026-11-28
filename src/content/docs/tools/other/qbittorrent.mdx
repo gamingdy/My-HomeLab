@@ -5,19 +5,52 @@ template: doc
 
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
+import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
+import {FileTree} from "@astrojs/starlight/components";
 
 <ReverseProxyNote />
 
+qBittorrent is a BitTorrent client with a web interface.
 
+## Setup Directory Structure
 
-Create a folder in which to place the qbittorrent data.
+Start by creating a folder for the qBittorrent configuration and its downloads:
 
-You can create a first file named `compose.yaml` and put the following content in it
+```bash
+mkdir qbittorrent
+cd qbittorrent
+mkdir config downloads
+```
 
-<ShowCode url="qbittorrent/compose.yaml" language="yml" title="compose.yaml" isGithub/>
+## Configuration Files
 
-Once the configuration is complete, you can run the following command
+Create a `compose.yaml` file with the following content:
+
+<ShowCode url="qbittorrent/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+
+<DomainConfigurationNote
+file="compose.yaml"
+domain="qbit.example.com"
+codeUrl="qbittorrent/compose.yaml"
+line={27}
+/>
+
+## Verify Your Setup
+
+Your final folder structure should look like this:
+
+<FileTree>
+- compose.yaml
+- config/
+- downloads/
+</FileTree>
+
+## Start qBittorrent
+
+Once the configuration is complete, start the stack:
 
 ```bash
 docker compose up -d
 ```
+
+Access the web UI at `https://qbit.example.com/` (or the domain you configured).
