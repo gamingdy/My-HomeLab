@@ -4,6 +4,53 @@ template: doc
 ---
 
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
+import ShowCode from "@components/ShowCode.astro";
+import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
+import {FileTree} from "@astrojs/starlight/components";
 
 <ReverseProxyNote />
 
+Tachidesk is a manga server.
+
+## Setup Directory Structure
+
+Start by creating a folder for the Tachidesk configuration and its downloads:
+
+```bash
+mkdir tachidesk
+cd tachidesk
+mkdir downloads files
+```
+
+## Configuration Files
+
+Create a `compose.yaml` file with the following content:
+
+<ShowCode url="tachidesk/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+
+<DomainConfigurationNote
+file="compose.yaml"
+domain="tachidesk.example.com"
+codeUrl="tachidesk/compose.yaml"
+line={36}
+/>
+
+## Verify Your Setup
+
+Your final folder structure should look like this:
+
+<FileTree>
+- compose.yaml
+- downloads/
+- files/
+</FileTree>
+
+## Start Tachidesk
+
+Once the configuration is complete, start the stack:
+
+```bash
+docker compose up -d
+```
+
+Access the web UI at `https://tachidesk.example.com/` (or the domain you configured).
