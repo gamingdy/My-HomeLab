@@ -5,7 +5,7 @@ services:
         user: filebrowser
         volumes:
             # Filebrowser data mount
-            - /srv/docker/filebrowser/data-quantum:/home/filebrowser/data
+            - ./data:/home/filebrowser/data
             - ./config.yaml:/home/filebrowser/data/config.yaml
 
             # Filebrowser mount
