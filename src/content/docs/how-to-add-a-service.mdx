@@ -4,8 +4,6 @@ description: Conventions for adding a new service guide.
 template: doc
 ---
 
-import Note from "@components/asides/Note.astro";
-
 This page summarizes the conventions used by the service guides in this repository.
 
 ## Create the Page
@@ -80,6 +78,12 @@ import { fetchCodeFile } from "@lib/fetchCode";
 const data = await fetchCodeFile("my-service/compose.yaml");
 ```
 
+## Internal Components
+
+Internal components live in `src/internal/` and are imported with the `@internal` alias. They are used by other components, not directly in guides.
+
+- `CustomAside` (`@internal/CustomAside.astro`) — wraps Starlight's `Aside` with a fixed `type`; `Caution`, `Note`, `Tip` and `Danger` are thin wrappers around it.
+
 ## Reusable Components
 
 Public components live in `src/components/` and are imported with the `@components` alias.
@@ -94,10 +98,6 @@ Public components live in `src/components/` and are imported with the `@componen
   note and highlighted code snippet for the domain placeholder.
 - `Caution`, `Note`, `Tip`, `Danger` (`@components/asides/`) — Starlight asides with a fixed type;
   use them for important information, notes, hints and warnings.
-
-<Note title="Internal component">
-    `CustomAside` is the internal base used by those four aside components. Do not import it directly in a guide.
-</Note>
 
 `FileTree` (`@components/FileTree.astro`) wraps Starlight's component and takes an `items` array instead of a
 markdown list, so Prettier never collapses the tree. Use `children` for nested folders and `highlight` to mark an entry.
