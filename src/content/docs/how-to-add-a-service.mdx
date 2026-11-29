@@ -60,9 +60,29 @@ rule automatically:
 <DomainConfigurationNote file="compose.yaml" domain="my-service.example.com" codeUrl="my-service/compose.yaml" />
 ```
 
+## Path Aliases
+
+Three aliases are configured in both `tsconfig.json` and `astro.config.mjs`:
+
+- `@components/*` → `src/components/*` — public components used in guides.
+- `@internal/*` → `src/internal/*` — internal components, imported only by other components.
+- `@lib/*` → `src/lib/*` — shared helpers.
+
+Use the matching alias instead of a relative path.
+
+## Shared Helpers
+
+`fetchCodeFile` (`@lib/fetchCode`) fetches a file from the `main` branch at build time and caches the result per URL. `ShowCode` and `DomainConfigurationNote` use it; reuse it in new components that need the same source instead of calling `fetch` directly:
+
+```ts
+import { fetchCodeFile } from "@lib/fetchCode";
+
+const data = await fetchCodeFile("my-service/compose.yaml");
+```
+
 ## Reusable Components
 
-All custom components live in `src/components/` and are imported with the `@components` alias.
+Public components live in `src/components/` and are imported with the `@components` alias.
 
 - `ShowCode` (`@components/ShowCode.astro`) — displays a file from the `main` branch, with support for `mark`,
   line ranges, `expandable` and `hidden`.
