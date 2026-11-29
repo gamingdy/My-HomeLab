@@ -8,7 +8,8 @@ import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
 import Caution from "@components/asides/Caution.astro";
 import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
-import {FileTree} from "@astrojs/starlight/components";
+import { LinkCard } from "@astrojs/starlight/components";
+import FileTree from "@components/FileTree.astro";
 
 <ReverseProxyNote />
 
@@ -30,19 +31,15 @@ mkdir data
 
 Create a `compose.yaml` file with the following content:
 
-<ShowCode url="dozzle/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+<ShowCode url="dozzle/compose.yaml" language="yml" title="compose.yaml" isGithub expandable={false} />
 
-<DomainConfigurationNote
-file="compose.yaml"
-domain="dozzle.example.com"
-codeUrl="dozzle/compose.yaml"
-/>
+<DomainConfigurationNote file="compose.yaml" domain="dozzle.example.com" codeUrl="dozzle/compose.yaml" />
 
 ### 2. Users Configuration
 
 Create a file named `users.yml` inside the `data` folder with the following content:
 
-<ShowCode url="dozzle/data/users.yml" language="yml" title="data/users.yml" isGithub/>
+<ShowCode url="dozzle/data/users.yml" language="yml" title="data/users.yml" isGithub />
 
 - The key under `users:` is the login username. The file uses `username` as a placeholder; replace it with the account name you want to use.
 - `name` is the display name shown in the UI.
@@ -65,11 +62,7 @@ Replace `password` with your own password and paste the resulting hash into the 
 
 Your final folder structure should look like this:
 
-<FileTree>
-- compose.yaml
-- data/
-    - users.yml
-</FileTree>
+<FileTree items={[{ name: "compose.yaml" }, { name: "data/", children: [{ name: "users.yml" }] }]} />
 
 ## Start Dozzle
 
@@ -80,3 +73,11 @@ docker compose up -d
 ```
 
 Access the web UI at `https://dozzle.example.com/` (or the domain you configured) and sign in with the credentials from `users.yml`.
+
+## See Also
+
+<LinkCard
+    title="Monitoring stack"
+    description="Metrics and logs with Grafana, Prometheus, Loki and Alloy."
+    href="/tools/monitoring/monitor/"
+/>

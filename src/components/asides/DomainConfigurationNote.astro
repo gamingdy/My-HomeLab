@@ -1,6 +1,7 @@
 ﻿---
 import Note from "@components/asides/Note.astro";
 import ShowCode from "@components/ShowCode.astro";
+import {fetchCodeFile} from "@lib/fetchCode";
 
 interface Props {
     file?: string;
@@ -18,16 +19,8 @@ const {
     collapse,
 } = Astro.props;
 
-const GITHUB_BASE_URL = "https://raw.githubusercontent.com/gamingdy/My-HomeLab/refs/heads/main/";
-
 async function findDomainLine(url: string, domain: string): Promise<number> {
-    let data = "";
-    try {
-        const response = await fetch(`${GITHUB_BASE_URL}/${url}`);
-        if (response.ok) data = await response.text();
-    } catch (error) {
-        console.error(error);
-    }
+    const data = await fetchCodeFile(url);
 
     const lines = data.split(/\r?\n/);
     const patterns = [
@@ -85,6 +78,6 @@ const finalCollapse = buildCollapse(targetLine, finalLineStart, finalLineEnd, co
         mark={domain}
         lineStart={finalLineStart}
         lineEnd={finalLineEnd}
-        meta={`hidden={${finalCollapse}}`}
+        hidden={finalCollapse}
         isGithub
 />

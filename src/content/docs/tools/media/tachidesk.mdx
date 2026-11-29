@@ -7,7 +7,8 @@ template: doc
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
 import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
-import {FileTree} from "@astrojs/starlight/components";
+import { LinkCard } from "@astrojs/starlight/components";
+import FileTree from "@components/FileTree.astro";
 
 <ReverseProxyNote />
 
@@ -27,23 +28,15 @@ mkdir downloads files
 
 Create a `compose.yaml` file with the following content:
 
-<ShowCode url="tachidesk/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+<ShowCode url="tachidesk/compose.yaml" language="yml" title="compose.yaml" isGithub expandable={false} />
 
-<DomainConfigurationNote
-file="compose.yaml"
-domain="tachidesk.example.com"
-codeUrl="tachidesk/compose.yaml"
-/>
+<DomainConfigurationNote file="compose.yaml" domain="tachidesk.example.com" codeUrl="tachidesk/compose.yaml" />
 
 ## Verify Your Setup
 
 Your final folder structure should look like this:
 
-<FileTree>
-- compose.yaml
-- downloads/
-- files/
-</FileTree>
+<FileTree items={[{ name: "compose.yaml" }, { name: "downloads/" }, { name: "files/" }]} />
 
 ## Start Tachidesk
 
@@ -54,3 +47,7 @@ docker compose up -d
 ```
 
 Access the web UI at `https://tachidesk.example.com/` (or the domain you configured).
+
+## See Also
+
+<LinkCard title="Komga" description="Another manga and comic book server." href="/tools/media/komga/" />

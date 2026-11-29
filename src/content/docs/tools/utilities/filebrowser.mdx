@@ -5,12 +5,12 @@ template: doc
 ---
 
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
-import {FileTree} from "@astrojs/starlight/components";
+import FileTree from "@components/FileTree.astro";
 import ShowCode from "@components/ShowCode.astro";
 import Caution from "@components/asides/Caution.astro";
 import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
 
-<ReverseProxyNote/>
+<ReverseProxyNote />
 
 Filebrowser is a web-based file manager for browsing and managing files.
 
@@ -30,19 +30,15 @@ mkdir data user
 
 Create a `compose.yaml` file with the following content:
 
-<ShowCode url="filebrowser/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+<ShowCode url="filebrowser/compose.yaml" language="yml" title="compose.yaml" isGithub expandable={false} />
 
-<DomainConfigurationNote
-file="compose.yaml"
-domain="file.example.com"
-codeUrl="filebrowser/compose.yaml"
-/>
+<DomainConfigurationNote file="compose.yaml" domain="file.example.com" codeUrl="filebrowser/compose.yaml" />
 
 ### 2. Filebrowser Configuration
 
 Create a `config.yaml` file with the following content:
 
-<ShowCode url="filebrowser/config.yaml" language="yml" title="config.yaml" isGithub/>
+<ShowCode url="filebrowser/config.yaml" language="yml" title="config.yaml" isGithub />
 
 <Caution title="Database location">
     The database is stored at `/home/filebrowser/data/filebrowser.sqlite` inside the container, which maps to
@@ -53,12 +49,7 @@ Create a `config.yaml` file with the following content:
 
 Your final folder structure should look like this:
 
-<FileTree>
-    - compose.yaml
-    - config.yaml
-    - data/
-    - user/
-</FileTree>
+<FileTree items={[{ name: "compose.yaml" }, { name: "config.yaml" }, { name: "data/" }, { name: "user/" }]} />
 
 ## Start Filebrowser
 

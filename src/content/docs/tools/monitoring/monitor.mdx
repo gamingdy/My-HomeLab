@@ -1,5 +1,5 @@
 ---
-title: Monitoring
+title: Monitoring stack
 description: Grafana, Prometheus, Loki and Alloy for metrics and logs.
 template: doc
 ---
@@ -8,9 +8,10 @@ import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
 import Caution from "@components/asides/Caution.astro";
 import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
-import {FileTree} from "@astrojs/starlight/components";
+import { LinkCard } from "@astrojs/starlight/components";
+import FileTree from "@components/FileTree.astro";
 
-<ReverseProxyNote/>
+<ReverseProxyNote />
 
 This monitoring stack combines Grafana, Prometheus, Loki and Alloy for metrics and logs.
 
@@ -30,64 +31,64 @@ mkdir -p config/prometheus config/loki config/alloy data/grafana data/prometheus
 
 Create a `compose.yaml` file with the following content:
 
-<ShowCode url="monitor/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable={40}"/>
+<ShowCode url="monitor/compose.yaml" language="yml" title="compose.yaml" isGithub expandable={40} />
 
-<DomainConfigurationNote
-file="compose.yaml"
-domain="monitor.example.com"
-codeUrl="monitor/compose.yaml"
-/>
+<DomainConfigurationNote file="compose.yaml" domain="monitor.example.com" codeUrl="monitor/compose.yaml" />
 
 ### 2. Environment Variables
 
 Create a `.env` file with the following content:
 
-<ShowCode url="monitor/.env" language="txt" title=".env" isGithub/>
+<ShowCode url="monitor/.env" language="txt" title=".env" isGithub />
 
 <Caution title="MaxMind credentials">
-    Set `MAXMIND_ACCOUNT_ID` and `MAXMIND_LICENSE_KEY` in `.env` with your MaxMind account credentials. They are used
-    by the `geoipupdate` service.
+    Set `MAXMIND_ACCOUNT_ID` and `MAXMIND_LICENSE_KEY` in `.env` with your MaxMind account credentials. They are used by
+    the `geoipupdate` service.
 </Caution>
 
 ### 3. Prometheus Configuration
 
 Create `config/prometheus/prometheus.yml` with the following content:
 
-<ShowCode url="monitor/config/prometheus/prometheus.yml" language="yml" title="config/prometheus/prometheus.yml"
-          isGithub/>
+<ShowCode
+    url="monitor/config/prometheus/prometheus.yml"
+    language="yml"
+    title="config/prometheus/prometheus.yml"
+    isGithub
+/>
 
 ### 4. Loki Configuration
 
 Create `config/loki/loki-config.yaml` with the following content:
 
-<ShowCode url="monitor/config/loki/loki-config.yaml" language="yml" title="config/loki/loki-config.yaml" isGithub/>
+<ShowCode url="monitor/config/loki/loki-config.yaml" language="yml" title="config/loki/loki-config.yaml" isGithub />
 
 ### 5. Alloy Configuration
 
 Create `config/alloy/config.alloy` with the following content:
 
-<ShowCode url="monitor/config/alloy/config.alloy" language="txt" title="config/alloy/config.alloy" isGithub/>
+<ShowCode url="monitor/config/alloy/config.alloy" language="txt" title="config/alloy/config.alloy" isGithub />
 
 ## Verify Your Setup
 
 Your final folder structure should look like this:
 
-<FileTree>
-    - compose.yaml
-    - .env
-    - config/
-        - alloy/
-            - config.alloy
-        - loki/
-            - loki-config.yaml
-        - prometheus/
-            - prometheus.yml
-    - data/
-        - grafana/
-        - loki/
-        - prometheus/
-    - geoip/
-</FileTree>
+<FileTree
+    items={[
+        { name: "compose.yaml" },
+        { name: ".env" },
+        {
+            name: "config/",
+            children: [
+                { name: "alloy/", children: [{ name: "config.alloy" }] },
+                { name: "loki/", children: [{ name: "loki-config.yaml" }] },
+                { name: "prometheus/", children: [{ name: "prometheus.yml" }] },
+            ],
+        },
+        { name: "data/", children: [{ name: "grafana/" }, { name: "loki/" }, { name: "prometheus/" }] },
+        { name: "geoip/" },
+    ]}
+/>
 
 ## Start the Stack
 
@@ -98,3 +99,7 @@ docker compose up -d
 ```
 
 Access Grafana at `https://monitor.example.com/` (or the domain you configured).
+
+## See Also
+
+<LinkCard title="Dozzle" description="Web UI for following container logs." href="/tools/monitoring/dozzle/" />

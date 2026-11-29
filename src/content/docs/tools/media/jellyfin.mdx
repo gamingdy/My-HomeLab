@@ -7,7 +7,8 @@ template: doc
 import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
 import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
-import {FileTree} from "@astrojs/starlight/components";
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import FileTree from "@components/FileTree.astro";
 
 <ReverseProxyNote />
 
@@ -27,23 +28,15 @@ mkdir config data
 
 Create a `compose.yaml` file with the following content:
 
-<ShowCode url="jellyfin/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+<ShowCode url="jellyfin/compose.yaml" language="yml" title="compose.yaml" isGithub expandable={false} />
 
-<DomainConfigurationNote
-file="compose.yaml"
-domain="jellyfin.example.com"
-codeUrl="jellyfin/compose.yaml"
-/>
+<DomainConfigurationNote file="compose.yaml" domain="jellyfin.example.com" codeUrl="jellyfin/compose.yaml" />
 
 ## Verify Your Setup
 
 Your final folder structure should look like this:
 
-<FileTree>
-- compose.yaml
-- config/
-- data/
-</FileTree>
+<FileTree items={[{ name: "compose.yaml" }, { name: "config/" }, { name: "data/" }]} />
 
 ## Start Jellyfin
 
@@ -54,3 +47,10 @@ docker compose up -d
 ```
 
 Access the web UI at `https://jellyfin.example.com/` (or the domain you configured).
+
+## See Also
+
+<CardGrid>
+    <LinkCard title="JellyStat" description="Statistics dashboard for Jellyfin." href="/tools/media/jellystat/" />
+    <LinkCard title="Seer" description="Media request application for Jellyfin." href="/tools/media/seer/" />
+</CardGrid>

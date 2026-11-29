@@ -1,0 +1,91 @@
+---
+title: How to add a service
+description: Conventions for adding a new service guide to this documentation.
+template: doc
+---
+
+import Note from "@components/asides/Note.astro";
+
+This page summarizes the conventions used by the service guides in this repository.
+
+## Create the Page
+
+Add a new `.mdx` file under `src/content/docs/tools/`, inside the matching section:
+
+- `tools/monitoring/` for monitoring tools
+- `tools/media/` for media servers and related tools
+- `tools/downloads/` for download clients
+- `tools/utilities/` for general utilities
+- `tools/game-servers/` for game server software
+
+Add an `_meta.yml` file in a new section with its `label`, `order` and `collapsed` settings.
+
+Start with this frontmatter, replacing the placeholders:
+
+```yaml
+---
+title: My Service
+description: A short description of the service.
+template: doc
+---
+```
+
+The `description` is required: the home page builds its "Available Guides"
+lists automatically from the pages under `tools/`, grouped by folder and sorted by title.
+You do not need to edit the home page.
+
+## Reference the Configuration
+
+Service configuration lives on the `main` branch in a directory named after the service.
+Reference those files with `ShowCode` so the latest version is always displayed:
+
+```mdx
+import ShowCode from "@components/ShowCode.astro";
+
+<ShowCode url="my-service/compose.yaml" language="yml" title="compose.yaml" isGithub expandable={false} />
+```
+
+Use `expandable={40}` for a very long compose file, and the `hidden` prop with `mark`
+when you want to highlight only specific values.
+
+Document only what the service directory actually contains. Do not invent environment variables, ports,
+credentials or volumes.
+
+## Domain Placeholder
+
+For the domain placeholder, use `DomainConfigurationNote` without a `line` prop — it finds the `Host(...)`
+rule automatically:
+
+```mdx
+<DomainConfigurationNote file="compose.yaml" domain="my-service.example.com" codeUrl="my-service/compose.yaml" />
+```
+
+## Reusable Components
+
+All custom components live in `src/components/` and are imported with the `@components` alias.
+
+- `ShowCode` (`@components/ShowCode.astro`) — displays a file from the `main` branch, with support for `mark`,
+  line ranges, `expandable` and `hidden`.
+- `Link` (`@components/Link.astro`) — renders a link; pass `isExternal` to open it in a new tab with safe `rel`
+  attributes.
+- `ReverseProxyNote` (`@components/ReverseProxyNote.astro`) — reminder that the guide assumes the reverse proxy setup.
+- `SecretGenerator` (`@components/SecretGenerator.astro`) — renders an `openssl rand -hex` command; set `bytes` to change its length (default `32`).
+- `DomainConfigurationNote` (`@components/asides/DomainConfigurationNote.astro`) —
+  note and highlighted code snippet for the domain placeholder.
+- `Caution`, `Note`, `Tip`, `Danger` (`@components/asides/`) — Starlight asides with a fixed type;
+  use them for important information, notes, hints and warnings.
+
+<Note title="Internal component">
+    `CustomAside` is the internal base used by those four aside components. Do not import it directly in a guide.
+</Note>
+
+`FileTree` (`@components/FileTree.astro`) wraps Starlight's component and takes an `items` array instead of a
+markdown list, so Prettier never collapses the tree. Use `children` for nested folders and `highlight` to mark an entry.
+
+## Validate
+
+Run a full build before committing. It type-checks the docs, builds every page and validates internal links:
+
+```bash
+npm run build
+```

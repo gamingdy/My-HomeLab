@@ -1,41 +1,46 @@
 ---
 import {Code} from "@astrojs/starlight/components";
+import {fetchCodeFile} from "@lib/fetchCode";
 
-const GITHUB_BASE_URL: string = "https://raw.githubusercontent.com/gamingdy/My-HomeLab/refs/heads/main/";
+interface Props {
+    url: string;
+    language?: string;
+    isGithub?: boolean;
+    lineStart?: number;
+    lineEnd?: number;
+    expandable?: number | false;
+    hidden?: string;
+    [key: string]: any;
+}
 
 // Props for the component
-let {url, language, isGithub, lineStart, lineEnd, ...props} = Astro.props;
+let {url, language, isGithub, lineStart, lineEnd, expandable, hidden, ...props} = Astro.props;
+
+const metaParts: string[] = [];
+if (expandable !== undefined) {
+    metaParts.push(expandable === false ? "expandable=false" : `expandable={${expandable}}`);
+}
+if (hidden !== undefined && hidden !== "") {
+    metaParts.push(`hidden={${hidden}}`);
+}
+const finalMeta = metaParts.length > 0 ? metaParts.join(" ") : props.meta;
 
 if (!url) {
     throw new Error("URL is required to fetch data.");
 }
 
-if (isGithub) {
-    url = `${GITHUB_BASE_URL}/${url}`;
-}
-
 // Fetch data during server-side rendering
-let data = "";
-try {
-    const response = await fetch(url);
-    if (!response.ok) {
-        console.error(new Error(`Failed to fetch data: ${response.statusText}`));
-    } else {
-        data = await response.text();
+let data = await fetchCodeFile(url, isGithub);
 
-        if (lineStart !== undefined || lineEnd !== undefined) {
-            const startLine = lineStart == null ? 1 : Number(lineStart);
-            const endLine = lineEnd == null ? undefined : Number(lineEnd);
+if (lineStart !== undefined || lineEnd !== undefined) {
+    const startLine = lineStart == null ? 1 : Number(lineStart);
+    const endLine = lineEnd == null ? undefined : Number(lineEnd);
 
-            const prefix = startLine > 1 ? "...\n" : "";
-            const suffix = endLine == null ? "" : "\n...";
-            data = prefix + data.split(/\r?\n/).slice(startLine - 1, endLine).join("\n") + suffix;
-        }
-    }
-} catch (error) {
-    console.error(error);
+    const prefix = startLine > 1 ? "...\n" : "";
+    const suffix = endLine == null ? "" : "\n...";
+    data = prefix + data.split(/\r?\n/).slice(startLine - 1, endLine).join("\n") + suffix;
 }
 ---
 
 <!-- Component rendering -->
-<Code {...props} code={data} lang={language} startLineNumber={lineStart ? lineStart - 1 : undefined}/>
+<Code {...props} meta={finalMeta} code={data} lang={language} startLineNumber={lineStart ? lineStart - 1 : undefined}/>

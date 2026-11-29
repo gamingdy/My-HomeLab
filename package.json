@@ -7,7 +7,9 @@
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "format": "prettier --write \"src/content/docs/**/*.mdx\"",
+    "format:check": "prettier --check \"src/content/docs/**/*.mdx\""
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -17,7 +19,6 @@
     "@iconify-json/material-icon-theme": "^1.2.77",
     "astro": "^7.4.13",
     "sharp": "0.35.5",
-    "starlight-announcement": "^2.0.0",
     "starlight-auto-sidebar": "^0.4.1",
     "starlight-codeblock-fullscreen": "^2.0.0",
     "starlight-codeblocks": "^1.5.0",
@@ -25,6 +26,7 @@
     "starlight-links-validator": "^0.27.1"
   },
   "devDependencies": {
+    "prettier": "^3.10.1",
     "typescript": "^6.0.3"
   }
 }

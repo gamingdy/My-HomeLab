@@ -1,0 +1,119 @@
+---
+title: Pterodactyl
+description: Game server management panel and Wings.
+template: doc
+---
+
+import ReverseProxyNote from "@components/ReverseProxyNote.astro";
+import ShowCode from "@components/ShowCode.astro";
+import Caution from "@components/asides/Caution.astro";
+import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
+import FileTree from "@components/FileTree.astro";
+
+<ReverseProxyNote />
+
+Pterodactyl is a game server management platform. It runs in two parts: the panel, which provides the web interface, and Wings, the daemon that runs the game servers.
+
+## Setup Directory Structure
+
+Start by creating the folders used by the panel and Wings:
+
+```bash
+mkdir pterodactyl
+cd pterodactyl
+mkdir database var nginx certs logs wings
+```
+
+## Part 1: Panel
+
+### Docker Compose Configuration
+
+Create a `compose.yaml` file with the following content:
+
+<ShowCode url="pterodactyl/compose.yaml" language="yml" title="compose.yaml" isGithub expandable={40} />
+
+<DomainConfigurationNote file="compose.yaml" domain="games.example.com" codeUrl="pterodactyl/compose.yaml" />
+
+<Caution title="Panel configuration">
+    Set `MYSQL_PASSWORD` and `MYSQL_ROOT_PASSWORD` in the `x-common` section, and replace the `APP_URL` and
+    `APP_SERVICE_AUTHOR` placeholders. `APP_URL` must match the domain routed to the panel (`games.example.com` in the
+    source file).
+</Caution>
+
+<ShowCode
+    url="pterodactyl/compose.yaml"
+    language="yml"
+    title="compose.yaml"
+    lineStart={7}
+    lineEnd={14}
+    mark='""'
+    hidden="1-4,7-10"
+    isGithub
+/>
+
+<ShowCode
+    url="pterodactyl/compose.yaml"
+    language="yml"
+    title="compose.yaml"
+    lineStart={13}
+    lineEnd={16}
+    mark={["games.example.com", "admin@example.com"]}
+    isGithub
+/>
+
+## Part 2: Wings
+
+### Docker Compose Configuration
+
+Create a `wings/docker-compose.yml` file with the following content:
+
+<ShowCode
+    url="pterodactyl/wings/docker-compose.yml"
+    language="yml"
+    title="wings/docker-compose.yml"
+    isGithub
+    expandable={false}
+/>
+
+<Caution title="Host paths">
+    Replace the `/path/to/pterodactyl/...` bind-mount placeholders in `wings/docker-compose.yml` with real paths on your
+    host. The `/path/to/pterodactyl/` mount must use the same path on both sides — on the host and inside the container
+    — as indicated by `/same/path/to/pterodactyl/` in the source file.
+</Caution>
+
+<ShowCode
+    url="pterodactyl/wings/docker-compose.yml"
+    language="yml"
+    title="wings/docker-compose.yml"
+    lineStart={30}
+    lineEnd={30}
+    mark="/path/to/pterodactyl"
+    isGithub
+/>
+
+## Verify Your Setup
+
+Your final folder structure should look like this:
+
+<FileTree
+    items={[
+        { name: "compose.yaml" },
+        { name: "wings/", children: [{ name: "docker-compose.yml" }] },
+        { name: "database/" },
+        { name: "var/" },
+        { name: "nginx/" },
+        { name: "certs/" },
+        { name: "logs/" },
+    ]}
+/>
+
+## Start Pterodactyl
+
+Start the panel first, then Wings:
+
+```bash
+docker compose -f compose.yaml up -d
+docker compose -f wings/docker-compose.yml up -d
+```
+
+Access the panel at `https://games.example.com/` (or the domain you configured).

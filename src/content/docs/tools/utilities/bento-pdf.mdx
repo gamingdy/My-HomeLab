@@ -8,7 +8,7 @@ import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
 import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
 
-<ReverseProxyNote/>
+<ReverseProxyNote />
 
 Bento PDF is a web-based PDF tool.
 
@@ -23,13 +23,9 @@ cd bento-pdf
 
 Create a `compose.yaml` file with the following content:
 
-<ShowCode url="bento-pdf/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+<ShowCode url="bento-pdf/compose.yaml" language="yml" title="compose.yaml" isGithub expandable={false} />
 
-<DomainConfigurationNote
-file="compose.yaml"
-domain="pdf.example.com"
-codeUrl="bento-pdf/compose.yaml"
-/>
+<DomainConfigurationNote file="compose.yaml" domain="pdf.example.com" codeUrl="bento-pdf/compose.yaml" />
 
 ## Start Bento PDF
 

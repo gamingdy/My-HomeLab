@@ -6,7 +6,7 @@ template: doc
 
 import ShowCode from "@components/ShowCode.astro";
 import Caution from "@components/asides/Caution.astro";
-import {FileTree} from "@astrojs/starlight/components";
+import FileTree from "@components/FileTree.astro";
 
 JDownloader is a download manager.
 
@@ -24,23 +24,19 @@ mkdir config data
 
 Create a `compose.yaml` file with the following content:
 
-<ShowCode url="jdl/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+<ShowCode url="jdl/compose.yaml" language="yml" title="compose.yaml" isGithub expandable={false} />
 
 <Caution title="MyJDownloader account required">
-    The container runs with `JDOWNLOADER_HEADLESS=1`, so you must set `MYJDOWNLOADER_DEVICE_NAME`,
-    `MYJDOWNLOADER_EMAIL` and `MYJDOWNLOADER_PASSWORD` to connect to a MyJDownloader account.
-    These values are empty placeholders in the source file and must be filled in.
+    The container runs with `JDOWNLOADER_HEADLESS=1`, so you must set `MYJDOWNLOADER_DEVICE_NAME`, `MYJDOWNLOADER_EMAIL`
+    and `MYJDOWNLOADER_PASSWORD` to connect to a MyJDownloader account. These values are empty placeholders in the
+    source file and must be filled in.
 </Caution>
 
 ## Verify Your Setup
 
 Your final folder structure should look like this:
 
-<FileTree>
-- compose.yaml
-- config/
-- data/
-</FileTree>
+<FileTree items={[{ name: "compose.yaml" }, { name: "config/" }, { name: "data/" }]} />
 
 ## Start JDownloader
 

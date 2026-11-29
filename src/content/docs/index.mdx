@@ -1,32 +1,53 @@
 ---
 title: Welcome
+description: Docker Compose guides for the services deployed in my home lab.
 template: doc
 ---
 
-import {getCollection} from "astro:content";
-import {CardGrid, LinkCard} from "@astrojs/starlight/components";
+import { getCollection } from "astro:content";
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 import Caution from "@components/asides/Caution.astro";
 import Link from "@components/Link.astro";
 
 export const guides = (await getCollection("docs"))
-    .filter((entry) => entry.id.startsWith("tools/"))
+    .filter((entry) => entry.id !== "index" && entry.id !== "404")
     .sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 export const monitoringGuides = guides.filter((entry) => entry.id.startsWith("tools/monitoring/"));
-export const otherGuides = guides.filter((entry) => entry.id.startsWith("tools/other/"));
+export const mediaGuides = guides.filter((entry) => entry.id.startsWith("tools/media/"));
+export const downloadsGuides = guides.filter((entry) => entry.id.startsWith("tools/downloads/"));
+export const utilitiesGuides = guides.filter((entry) => entry.id.startsWith("tools/utilities/"));
+export const gameServerGuides = guides.filter((entry) => entry.id.startsWith("tools/game-servers/"));
 
-Welcome to the My HomeLab documentation. These guides describe how the services in this repository are deployed with Docker Compose and exposed through the reverse proxy.
+export const startHereCards = [
+    { id: "tools/traefik", title: "Traefik" },
+    { id: "how-to-add-a-service", title: "How to Add a Service" },
+    { id: "tools/monitoring/monitor", title: "Monitoring stack" },
+].map(({ id, title }) => ({
+    title,
+    description: guides.find((entry) => entry.id === id)?.data.description,
+    href: `/${id}/`,
+}));
+
+Welcome to the My HomeLab documentation.
+These guides describe how the services in this repository are deployed with Docker Compose and exposed through the
+reverse proxy.
 
 <Caution title="Important to know">
-    The following documentation assumes that you have a computer with Docker installed.
-    If Docker is not installed, you can find a guide on how to install it <Link href="https://docs.docker.com/engine/install" isExternal>here</Link>.
+    The following documentation assumes that you have a computer with Docker installed. If Docker is not installed, you
+    can find a guide on how to install it{" "}
+    <Link href="https://docs.docker.com/engine/install" isExternal>
+        here
+    </Link>
+    .
 </Caution>
 
 ## Start Here
 
 <CardGrid>
-    <LinkCard title="Traefik" description="The reverse proxy used to expose the services." href="/tools/traefik/" />
-    <LinkCard title="Monitoring stack" description="Grafana, Prometheus, Loki and Alloy for metrics and logs." href="/tools/monitoring/monitor/" />
+    {startHereCards.map((card) => (
+        <LinkCard title={card.title} description={card.description} href={card.href} />
+    ))}
 </CardGrid>
 
 ## Available Guides
@@ -38,18 +59,51 @@ The lists below are generated automatically from the documentation pages.
 <ul>
     {monitoringGuides.map((guide) => (
         <li>
-            <a href={`/${guide.id}/`}>{guide.data.title}</a>
+            <Link href={`/${guide.id}/`}>{guide.data.title}</Link>
             {guide.data.description && <> — {guide.data.description}</>}
         </li>
     ))}
 </ul>
 
-### Other tools
+### Media
 
 <ul>
-    {otherGuides.map((guide) => (
+    {mediaGuides.map((guide) => (
         <li>
-            <a href={`/${guide.id}/`}>{guide.data.title}</a>
+            <Link href={`/${guide.id}/`}>{guide.data.title}</Link>
+            {guide.data.description && <> — {guide.data.description}</>}
+        </li>
+    ))}
+</ul>
+
+### Downloads
+
+<ul>
+    {downloadsGuides.map((guide) => (
+        <li>
+            <Link href={`/${guide.id}/`}>{guide.data.title}</Link>
+            {guide.data.description && <> — {guide.data.description}</>}
+        </li>
+    ))}
+</ul>
+
+### Utilities
+
+<ul>
+    {utilitiesGuides.map((guide) => (
+        <li>
+            <Link href={`/${guide.id}/`}>{guide.data.title}</Link>
+            {guide.data.description && <> — {guide.data.description}</>}
+        </li>
+    ))}
+</ul>
+
+### Game servers
+
+<ul>
+    {gameServerGuides.map((guide) => (
+        <li>
+            <Link href={`/${guide.id}/`}>{guide.data.title}</Link>
             {guide.data.description && <> — {guide.data.description}</>}
         </li>
     ))}

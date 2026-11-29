@@ -1,0 +1,35 @@
+---
+import { FileTree as StarlightFileTree } from "@astrojs/starlight/components";
+
+interface TreeEntry {
+    name: string;
+    children?: TreeEntry[];
+    highlight?: boolean;
+}
+
+interface Props {
+    items: TreeEntry[];
+}
+
+const { items } = Astro.props;
+
+function escapeHtml(value: string): string {
+    return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderItems(entries: TreeEntry[]): string {
+    return `<ul>${entries
+        .map((entry) => {
+            const label = entry.highlight ? `<strong>${escapeHtml(entry.name)}</strong>` : escapeHtml(entry.name);
+            const children = entry.children?.length ? renderItems(entry.children) : "";
+            return `<li>${label}${children}</li>`;
+        })
+        .join("")}</ul>`;
+}
+
+const html = renderItems(items);
+---
+
+<StarlightFileTree>
+    <Fragment set:html={html} />
+</StarlightFileTree>

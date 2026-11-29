@@ -6,7 +6,6 @@ import catppuccin from "@catppuccin/starlight";
 import starlightAutoSidebar from "starlight-auto-sidebar";
 import starlightCodeblockFullscreen from "starlight-codeblock-fullscreen";
 import {fileURLToPath} from 'node:url';
-import starlightAnnouncement from "starlight-announcement";
 
 export default defineConfig({
     site: "https://docs.home.gamingdy.fr",
@@ -15,6 +14,9 @@ export default defineConfig({
             title: "My HomeLab",
             customCss: ["./src/style/custom.css"],
             lastUpdated: true,
+            editLink: {
+                baseUrl: "https://github.com/gamingdy/My-HomeLab/edit/docs/",
+            },
             social: [
                 {
                     icon: "github", label: "GitHub",
@@ -34,16 +36,6 @@ export default defineConfig({
                 catppuccin({
                     dark: {flavor: "mocha", accent: "mauve"},
                     light: {flavor: "latte", accent: "mauve"}
-                }),
-                starlightAnnouncement({
-                    announcements: [
-                        {
-                            id: 'under-dev',
-                            content: 'This documentation is under development. Expect changes!',
-                            variant: 'caution',
-                            dismissible: false,
-                        },
-                    ],
                 })
             ],
             expressiveCode: {
@@ -65,8 +57,12 @@ export default defineConfig({
             ],
             sidebar: [
                 {
-                    label: "Tools",
+                    label: "Documentation",
                     items: [{autogenerate: {"directory": "tools"}}]
+                },
+                {
+                    label: "How to Add a Service",
+                    link: "/how-to-add-a-service/"
                 },
             ],
         }),
@@ -75,6 +71,8 @@ export default defineConfig({
         resolve: {
             alias: {
                 '@components': fileURLToPath(new URL('./src/components', import.meta.url)),
+                '@internal': fileURLToPath(new URL('./src/internal', import.meta.url)),
+                '@lib': fileURLToPath(new URL('./src/lib', import.meta.url)),
             }
         }
     }

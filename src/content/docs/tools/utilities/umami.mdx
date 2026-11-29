@@ -8,7 +8,8 @@ import ReverseProxyNote from "@components/ReverseProxyNote.astro";
 import ShowCode from "@components/ShowCode.astro";
 import Caution from "@components/asides/Caution.astro";
 import DomainConfigurationNote from "@components/asides/DomainConfigurationNote.astro";
-import {FileTree} from "@astrojs/starlight/components";
+import SecretGenerator from "@components/SecretGenerator.astro";
+import FileTree from "@components/FileTree.astro";
 
 <ReverseProxyNote />
 
@@ -29,30 +30,24 @@ cd umami
 
 Create a `compose.yaml` file with the following content:
 
-<ShowCode url="umami/compose.yaml" language="yml" title="compose.yaml" isGithub meta="expandable=false"/>
+<ShowCode url="umami/compose.yaml" language="yml" title="compose.yaml" isGithub expandable={false} />
 
-<DomainConfigurationNote
-file="compose.yaml"
-domain="track.example.com"
-codeUrl="umami/compose.yaml"
-/>
+<DomainConfigurationNote file="compose.yaml" domain="track.example.com" codeUrl="umami/compose.yaml" />
 
 ### 2. Environment Variables
 
 Create a `.env` file with the following content:
 
-<ShowCode url="umami/.env" language="txt" title=".env" isGithub/>
+<ShowCode url="umami/.env" language="txt" title=".env" isGithub />
 
 <Caution title="Required environment variables">
-    Set `URL` to the same host as the Traefik rule in `compose.yaml` — `https://track.example.com/` in the
-    source config. Generate a value for `APP_SECRET`.
+    Set `URL` to the same host as the Traefik rule in `compose.yaml` — `https://track.example.com/` in the source
+    config. Generate a value for `APP_SECRET`.
 </Caution>
 
 Generate the secret with:
 
-```bash
-openssl rand -hex 32
-```
+<SecretGenerator />
 
 Paste the output into `APP_SECRET` in `.env`.
 
@@ -60,10 +55,7 @@ Paste the output into `APP_SECRET` in `.env`.
 
 Your final folder structure should look like this:
 
-<FileTree>
-- compose.yaml
-- .env
-</FileTree>
+<FileTree items={[{ name: "compose.yaml" }, { name: ".env" }]} />
 
 ## Start Umami
 
