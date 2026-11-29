@@ -4,14 +4,14 @@ description: Docker Compose guides for my home lab services.
 template: doc
 ---
 
-import {getCollection} from "astro:content";
-import {CardGrid, LinkCard} from "@astrojs/starlight/components";
+import { getCollection } from "astro:content";
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 import Caution from "@components/asides/Caution.astro";
 import Link from "@components/Link.astro";
 
 export const guides = (await getCollection("docs"))
-.filter((entry) => entry.id !== "index" && entry.id !== "404")
-.sort((a, b) => a.data.title.localeCompare(b.data.title));
+    .filter((entry) => entry.id !== "index" && entry.id !== "404")
+    .sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 export const monitoringGuides = guides.filter((entry) => entry.id.startsWith("tools/monitoring/"));
 export const mediaGuides = guides.filter((entry) => entry.id.startsWith("tools/media/"));
@@ -45,7 +45,7 @@ reverse proxy.
 
 <CardGrid>
     {startHereCards.map((card) => (
-        <LinkCard title={card.title} description={card.description} href={card.href}/>
+        <LinkCard title={card.title} description={card.description} href={card.href} />
     ))}
 </CardGrid>
 
